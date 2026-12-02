@@ -1,0 +1,35 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      # Every route must come out as a real HTML file with content in it.
+      # A prerender that silently produces an empty shell would otherwise
+      # ship, and nothing else in the build would notice.
+      - name: Check the prerender
+        run: |
+          set -e
+          for f in index work/index trace/index instruments/index \
+                   marginalia/index signal/index terminal/index \
+                   work/heimdall/index 404; do
+            test -s "dist/$f.html" || { echo "missing dist/$f.html"; exit 1; }
+            grep -q 'data-reveal' "dist/$f.html" || { echo "no prerendered content in dist/$f.html"; exit 1; }
+          done
+          grep -q '<loc>' dist/sitemap.xml
+          test -s dist/share.png
+          echo "prerender ok: $(find dist -name '*.html' | wc -l) pages"

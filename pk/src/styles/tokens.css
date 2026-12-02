@@ -1,0 +1,91 @@
+/* ---------------------------------------------------------------------------
+   tokens.css — the only place a colour, a face or a duration is spelled out.
+   Nothing past this file may contain a literal colour or font-family.
+   Ground: near-black, cool. One signal: amber phosphor. One live state: cyan.
+--------------------------------------------------------------------------- */
+
+:root {
+  /* --- paper: three steps of one hue -------------------------------------- */
+  --paper:      oklch(11%   0.014 250);
+  --paper-2:    oklch(14.5% 0.016 250);
+  --paper-3:    oklch(19%   0.020 250);
+
+  /* --- ink ----------------------------------------------------------------- */
+  --ink:        oklch(95%   0.008 85);
+  --ink-2:      oklch(84%   0.010 85);
+  --muted:      oklch(63%   0.014 250);
+  --rule:       oklch(26%   0.020 250);
+  --rule-2:     oklch(36%   0.028 250);
+  --grid-line:  oklch(95%   0.008 85 / 0.05);
+
+  /* --- one signal, plus one live state ------------------------------------- */
+  --signal:      oklch(82% 0.160 75);
+  --signal-ink:  oklch(13% 0.016 250);
+  --signal-wash: oklch(24% 0.060 75);
+  --live:        oklch(80% 0.130 180);
+  --focus:       oklch(82% 0.160 75);
+
+  /* --- the glyph ramp: ASCII density, cold and dim to amber and lit --------- */
+  --glyph-0: oklch(28% 0.022 250);
+  --glyph-1: oklch(36% 0.035 250);
+  --glyph-2: oklch(45% 0.050 230);
+  --glyph-3: oklch(55% 0.075 180);
+  --glyph-4: oklch(65% 0.100 120);
+  --glyph-5: oklch(74% 0.130  95);
+  --glyph-6: oklch(82% 0.160  75);
+  --glyph-7: oklch(94% 0.090  80);
+
+  /* --- three voices --------------------------------------------------------- */
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono:    "Martian Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-body:    "Geist Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* --- type scale ----------------------------------------------------------- */
+  --text-poster: clamp(2.5rem, 7vw, 5.5rem);
+  --text-display: clamp(2.5rem, 6vw, 4.5rem);
+  --text-title: clamp(1.5rem, 3vw, 2.25rem);
+  --text-body: 1rem;
+  --text-label: 0.8125rem;
+  --text-margin: 0.6875rem;
+
+  --leading-display: 1.04;
+  --leading-body: 1.65;
+  --tracking-display: -0.02em;
+  --tracking-mono: 0.01em;
+
+  /* --- surfaces: square, hairline, no shadow -------------------------------- */
+  /** Martian Mono's advance, as a share of its size. Cells are built on it. */
+  --mono-advance: 0.62;
+
+  --radius: 0px;
+  --hair: 1px;
+  --shadow-card: none;
+  --grain-opacity: 0.03;
+  --measure: 68ch;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  /* How much of the footer wordmark falls off the bottom of the page. */
+  --mark-crop: clamp(0.5rem, 2.2vw, 2.25rem);
+  --container: 1440px;
+
+  /* --- motion: the scroll grammar, in one place ----------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 220ms;
+  --dur-base: 600ms;
+  --dur-slow: 900ms;
+  --dur-route: 700ms;
+  --stagger: 60ms;
+  --rise: 24px;   /* up from bottom: the default */
+  --slide: 40px;  /* in from left or right */
+}
+
+/* The site is dark throughout. No inversion, no light theme.
+   A visitor forcing light gets the same ground, with the rules lifted
+   so hairlines survive a high-contrast setting. */
+@media (prefers-contrast: more) {
+  :root {
+    --rule:   oklch(42% 0.030 250);
+    --rule-2: oklch(54% 0.040 250);
+    --muted:  oklch(76% 0.014 250);
+  }
+}
